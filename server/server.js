@@ -22,6 +22,7 @@ import contactRoutes from './routes/contactRoutes.js';
 import adminRoutes from './routes/adminRoutes.js';
 import settingsRoutes from './routes/settingsRoutes.js';
 import Course from './models/Course.js';
+import { ensureSeed } from './utils/ensureSeed.js';
 
 dotenv.config();
 
@@ -130,7 +131,8 @@ app.use(errorHandler);
 const PORT = process.env.PORT || 5000;
 
 if (process.env.NODE_ENV !== 'test') {
-  connectDB().then(() => {
+  connectDB().then(async () => {
+    await ensureSeed();
     app.listen(PORT, () => {
       console.log(`RYVOJEX Server running on port ${PORT}`);
     });
